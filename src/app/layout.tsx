@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import { Montserrat, Noto_Sans_Arabic, Roboto, Roboto_Mono } from "next/font/google";
 import "./globals.css";
 import { siteConfig } from "@/lib/site-config";
+import { jsonLdScript, organizationSchema, websiteSchema } from "@/lib/schema";
 import GridSpine from "@/components/editorial/GridSpine";
+import Reveal from "@/components/editorial/Reveal";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 
@@ -45,6 +47,9 @@ export const metadata: Metadata = {
     "Interior fitout approvals and fitout works in Dubai, United Arab Emirates. Bilingual website in English and Arabic.",
 };
 
+/** Sitewide schema stack: Organization (LocalBusiness) + WebSite (rule 03 §2). */
+const sitewideJsonLd = jsonLdScript([organizationSchema(), websiteSchema()]);
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -56,6 +61,11 @@ export default function RootLayout({
       className={`${montserrat.variable} ${roboto.variable} ${robotoMono.variable} ${notoSansArabic.variable}`}
     >
       <body className="flex min-h-screen flex-col">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: sitewideJsonLd }}
+        />
+        <Reveal />
         <GridSpine />
         <Header />
         <main className="relative z-10 flex-1">{children}</main>

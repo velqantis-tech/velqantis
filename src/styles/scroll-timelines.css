@@ -1,0 +1,33 @@
+/* ------------------------------------------------------------------
+   SCROLL & REVEAL SYSTEM (editorial plan §2)
+
+   - Reveals use IntersectionObserver (src/lib/motion.ts) + CSS transitions.
+   - Only `transform`, `clip-path`, and `opacity` are ever animated.
+   - `prefers-reduced-motion: reduce` shows final states instantly.
+   - Scroll-scrubbed timelines (Phase 2 signatures) are added here with
+     RTL variants (`[dir="rtl"]`) and the Safari/Firefox fallback ladder.
+   ------------------------------------------------------------------ */
+
+/* Entry reveal — fade-up with the draft easing. Stagger via --reveal-delay. */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 650ms var(--ease-draft),
+    transform 650ms var(--ease-draft);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+[data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Reduced motion: final state instantly, no transition */
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
