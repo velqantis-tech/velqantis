@@ -11,6 +11,9 @@
 /** Primary canonical domain — every canonical URL, hreflang, schema @id, and sitemap entry uses this. */
 export const BASE_URL = "https://www.[domain].com";
 
+/** Site-wide freshness date — update only on genuine content changes (rule 02 §3). */
+export const SITE_LAST_UPDATED = "2026-12-31";
+
 /** True while BASE_URL still contains the [domain] placeholder. */
 export const IS_PLACEHOLDER_DOMAIN = BASE_URL.includes("[domain]");
 

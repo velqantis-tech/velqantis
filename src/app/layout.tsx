@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Montserrat, Noto_Sans_Arabic, Roboto, Roboto_Mono } from "next/font/google";
 import "./globals.css";
 import { siteConfig } from "@/lib/site-config";
+import GridSpine from "@/components/editorial/GridSpine";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 
@@ -55,8 +56,9 @@ export default function RootLayout({
       className={`${montserrat.variable} ${roboto.variable} ${robotoMono.variable} ${notoSansArabic.variable}`}
     >
       <body className="flex min-h-screen flex-col">
+        <GridSpine />
         <Header />
-        <main className="flex-1">{children}</main>
+        <main className="relative z-10 flex-1">{children}</main>
         <Footer />
       </body>
     </html>

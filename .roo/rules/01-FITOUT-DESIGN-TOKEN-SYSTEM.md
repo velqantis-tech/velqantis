@@ -11,30 +11,34 @@
 
 ---
 
-## 1. COLOR PALETTE (proposed — pending brand confirmation)
+## 1. COLOR PALETTE — CONFIRMED DIRECTION: GOLDEN & BLACK
+
+Brand palette confirmed by the client: **Golden and Black**. Gold is the accent
+and CTA colour; black carries structure, headings, and dark surfaces. Gold is
+NEVER used for body text on light backgrounds (contrast); text links use the
+dark-gold `link-gold` token.
 
 ### Brand Colors
-| Token | Hex (proposed) | Tailwind Class | Usage |
+| Token | Hex | Tailwind Class | Usage |
 |---|---|---|---|
-| `brand-primary` | `#1B4D3E` (deep emerald) | `bg-brand-primary` / `text-brand-primary` | Headers, nav, primary buttons, section headings — premium interior feel |
-| `brand-primary-hover` | `#143A2F` | `hover:bg-brand-primary-hover` | Hover state |
-| `brand-secondary` | `#B98A4A` (brushed brass) | `bg-brand-secondary` / `text-brand-secondary` | Accents, dividers, premium highlights, milestone markers |
-| `brand-black` | `#111418` | `text-brand-black` | Strong headings, footer base |
-| `cta-amber` | `#E8A33D` | `bg-cta-amber` | Primary CTA buttons ONLY |
-| `cta-amber-hover` | `#C9862A` | `hover:bg-cta-amber-hover` | CTA hover state |
+| `brand-gold` | `#C9A24B` | `bg-brand-gold` / `text-brand-gold` | Accents, dividers, premium highlights, milestone markers, rules |
+| `brand-gold-deep` | `#A8842F` | `hover:bg-brand-gold-deep` | Gold hover / emphasis state |
+| `brand-black` | `#0D0D0D` | `bg-brand-black` / `text-brand-black` | Headings, header/footer base, dark hero surfaces |
+| `cta-gold` | `#D4AF37` | `bg-cta-gold` | Primary CTA buttons ONLY (always paired with black text) |
+| `cta-gold-hover` | `#B8942E` | `hover:bg-cta-gold-hover` | CTA hover state |
 
 ### Neutral / Background Colors
 | Token | Hex | Tailwind Class | Usage |
 |---|---|---|---|
 | `white` | `#FFFFFF` | `bg-white` | Page backgrounds, cards |
-| `light-bg` | `#F7F6F3` (warm off-white) | `bg-light-bg` | Alternating sections |
-| `card-bg` | `#EFEDE8` | `bg-card-bg` | Cards, icon backgrounds, callouts |
-| `body-text` | `#2B2E33` | `text-body-text` | Body copy |
-| `heading-text` | `#1B4D3E` | `text-heading-text` | Section headings |
-| `link-blue` | `#0E6BA8` | `text-link-blue` | Hyperlinks |
+| `light-bg` | `#FAF7F0` (warm off-white) | `bg-light-bg` | Alternating sections |
+| `card-bg` | `#F1EBDC` | `bg-card-bg` | Cards, icon backgrounds, callouts |
+| `body-text` | `#2B2B28` | `text-body-text` | Body copy |
+| `heading-text` | `#0D0D0D` | `text-heading-text` | Section headings (black) |
+| `link-gold` | `#8A6D1F` | `text-link-gold` | Hyperlinks (dark gold — AA contrast on white) |
 | `success-green` | `#2E9E5B` | `text-success-green` | Approved status, checkmarks |
-| `border-light` | `#E2DED6` | `border-border-light` | Borders, dividers |
-| `dark-surface` | `#15181C` | `bg-dark-surface` | Footer, dark hero sections, admin dashboard |
+| `border-light` | `#E5DFD0` | `border-border-light` | Borders, dividers, hairline gridlines |
+| `dark-surface` | `#0D0D0D` | `bg-dark-surface` | Footer, dark hero sections, admin dashboard |
 
 ---
 
