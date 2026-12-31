@@ -5,10 +5,12 @@
    FONTS — wired to next/font CSS variables set in src/app/layout.tsx
    ------------------------------------------------------------------ */
 @theme inline {
-  --font-sans: var(--font-roboto), ui-sans-serif, system-ui, sans-serif;
-  --font-heading: var(--font-montserrat), var(--font-sans);
+  /* Arabic fallback after each Latin font — Arabic glyphs always render in
+     Noto Sans Arabic, Latin text stays in its intended face. */
+  --font-sans: var(--font-roboto), var(--font-noto-sans-arabic), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-montserrat), var(--font-noto-sans-arabic), var(--font-sans);
   --font-arabic: var(--font-noto-sans-arabic), var(--font-sans);
-  --font-mono: var(--font-roboto-mono), ui-monospace, monospace;
+  --font-mono: var(--font-roboto-mono), var(--font-noto-sans-arabic), ui-monospace, monospace;
 }
 
 /* ------------------------------------------------------------------

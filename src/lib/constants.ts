@@ -39,3 +39,83 @@ export const LOCALES = {
 } as const;
 
 export type Locale = keyof typeof LOCALES;
+
+/**
+ * UI chrome dictionaries — nav, CTAs, footer (rule: EN/AR dictionaries in
+ * constants.ts). Arabic is written natively, not translated word-for-word.
+ * AR links point to the /ar/ route tree.
+ */
+export const UI = {
+  en: {
+    nav: [
+      { href: "/fitout-approvals", label: "Approvals" },
+      { href: "/fitout-works", label: "Works" },
+      { href: "/guides", label: "Guides" },
+      { href: "/projects", label: "Projects" },
+      { href: "/areas", label: "Areas" },
+    ],
+    quoteLabel: "Get a Quote",
+    quoteHref: "/get-a-quote",
+    homeAria: "home",
+    switchLabel: "العربية",
+    switchAria: "Switch to Arabic",
+    tagline: "Interior fitout approvals and fitout works — Dubai, United Arab Emirates.",
+    socialAria: "Social media",
+    footerColumns: [
+      {
+        heading: "Fitout Approvals",
+        links: [{ href: "/fitout-approvals", label: "All approval services" }],
+      },
+      {
+        heading: "Fitout Works",
+        links: [{ href: "/fitout-works", label: "All fitout works" }],
+      },
+      {
+        heading: "Knowledge",
+        links: [
+          { href: "/guides", label: "Guides" },
+          { href: "/projects", label: "Projects" },
+          { href: "/areas", label: "Areas we serve" },
+        ],
+      },
+    ],
+    footerStartHeading: "Start a project",
+    copyright: "All rights reserved.",
+  },
+  ar: {
+    nav: [
+      { href: "/ar/fitout-approvals", label: "الموافقات" },
+      { href: "/ar/fitout-works", label: "أعمال التشطيب" },
+      { href: "/ar/guides", label: "الأدلة" },
+      { href: "/ar/projects", label: "المشاريع" },
+      { href: "/ar/areas", label: "المناطق" },
+    ],
+    quoteLabel: "اطلب عرض سعر",
+    quoteHref: "/ar/get-a-quote",
+    homeAria: "الرئيسية",
+    switchLabel: "English",
+    switchAria: "التبديل إلى الإنجليزية",
+    tagline: "موافقات التشطيب وأعمال التشطيب — دبي، الإمارات العربية المتحدة.",
+    socialAria: "وسائل التواصل الاجتماعي",
+    footerColumns: [
+      {
+        heading: "موافقات التشطيب",
+        links: [{ href: "/ar/fitout-approvals", label: "جميع خدمات الموافقات" }],
+      },
+      {
+        heading: "أعمال التشطيب",
+        links: [{ href: "/ar/fitout-works", label: "جميع أعمال التشطيب" }],
+      },
+      {
+        heading: "المعرفة",
+        links: [
+          { href: "/ar/guides", label: "الأدلة" },
+          { href: "/ar/projects", label: "المشاريع" },
+          { href: "/ar/areas", label: "المناطق التي نخدمها" },
+        ],
+      },
+    ],
+    footerStartHeading: "ابدأ مشروعك",
+    copyright: "جميع الحقوق محفوظة.",
+  },
+} as const;

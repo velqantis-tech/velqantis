@@ -13,6 +13,7 @@ function socialUrl(value: string): string | undefined {
  */
 export const siteConfig = {
   brandName: env.NEXT_PUBLIC_BRAND_NAME,
+  brandNameAr: env.NEXT_PUBLIC_BRAND_NAME_AR?.trim() || env.NEXT_PUBLIC_BRAND_NAME,
   baseUrl: BASE_URL,
   isPlaceholderDomain: IS_PLACEHOLDER_DOMAIN,
   nap: NAP,

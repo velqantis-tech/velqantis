@@ -11,12 +11,20 @@ export interface TickerItem {
  * acronyms stay Latin in both locales; surrounding labels localize
  * (editorial plan §6.6). Real <a href> links — no JS navigation.
  */
-export default function JurisdictionTicker({ items }: { items: TickerItem[] }) {
+export default function JurisdictionTicker({
+  items,
+  label = "Authorities",
+  ariaLabel = "Approval authorities",
+}: {
+  items: TickerItem[];
+  label?: string;
+  ariaLabel?: string;
+}) {
   return (
-    <nav aria-label="Approval authorities" className="border-t border-rule-hairline">
+    <nav aria-label={ariaLabel} className="border-t border-rule-hairline">
       <ul className="flex flex-wrap items-center gap-x-6 gap-y-2 py-3">
         <TechnicalLabel as="li" className="text-accent-primary">
-          Authorities
+          {label}
         </TechnicalLabel>
         {items.map((item) => (
           <li key={item.label}>

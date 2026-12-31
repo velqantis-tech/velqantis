@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Montserrat, Noto_Sans_Arabic, Roboto, Roboto_Mono } from "next/font/google";
-import "./globals.css";
+import "../globals.css";
 import { siteConfig } from "@/lib/site-config";
 import { jsonLdScript, organizationSchema, websiteSchema } from "@/lib/schema";
 import GridSpine from "@/components/editorial/GridSpine";
@@ -50,6 +50,7 @@ export const metadata: Metadata = {
 /** Sitewide schema stack: Organization (LocalBusiness) + WebSite (rule 03 §2). */
 const sitewideJsonLd = jsonLdScript([organizationSchema(), websiteSchema()]);
 
+/** English root layout — routes live at the root URLs (no /en/ prefix). */
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -67,9 +68,9 @@ export default function RootLayout({
         />
         <Reveal />
         <GridSpine />
-        <Header />
+        <Header locale="en" />
         <main className="relative z-10 flex-1">{children}</main>
-        <Footer />
+        <Footer locale="en" />
       </body>
     </html>
   );

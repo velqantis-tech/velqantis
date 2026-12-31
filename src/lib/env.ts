@@ -17,6 +17,9 @@ const envSchema = z.object({
   /** Brand name used across the site (logo text, footer, metadata, schema). */
   NEXT_PUBLIC_BRAND_NAME: z.string().trim().min(1, "Brand name is required"),
 
+  /** Arabic brand name — falls back to the English brand name when empty. */
+  NEXT_PUBLIC_BRAND_NAME_AR: z.string().trim().optional(),
+
   /** Social profile URLs — optional; empty string hides the link. */
   NEXT_PUBLIC_INSTAGRAM_URL: optionalUrl,
   NEXT_PUBLIC_FACEBOOK_URL: optionalUrl,

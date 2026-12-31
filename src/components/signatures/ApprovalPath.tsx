@@ -3,7 +3,12 @@
 import { useEffect, useRef } from "react";
 import TechnicalLabel from "@/components/editorial/TechnicalLabel";
 
-const PHASES = [
+export interface PathPhase {
+  title: string;
+  text: string;
+}
+
+const DEFAULT_PHASES: PathPhase[] = [
   {
     title: "Concept",
     text: "The space is surveyed and the fitout scope is drawn — plans, elevations, and services layouts prepared for the authorities.",
@@ -30,10 +35,17 @@ const PHASES = [
  * Horizontal Approval Path (editorial plan §3.3).
  * Desktop (≥ 1024px, motion allowed): the section pins while vertical scroll
  * drives the blueprint strip horizontally (rAF-throttled, transform only).
- * Everywhere else: a native scroll-snap strip — 84vw cards on mobile so the
- * next phase peeks, touch-action keeps vertical page scroll free.
+ * RTL: the transform direction flips under [dir="rtl"] (editorial plan §6).
+ * Everywhere else: a native scroll-snap strip — 84vw cards on mobile.
+ * Locale-aware via the `phases` prop (AR pages pass Arabic phases).
  */
-export default function ApprovalPath() {
+export default function ApprovalPath({
+  phases = DEFAULT_PHASES,
+  phaseLabel = "PHASE",
+}: {
+  phases?: PathPhase[];
+  phaseLabel?: string;
+}) {
   const wrapRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
 
@@ -56,7 +68,9 @@ export default function ApprovalPath() {
       if (scrollable <= 0) return;
       const progress = Math.min(1, Math.max(0, -rect.top / scrollable));
       const distance = track.scrollWidth - track.clientWidth;
-      track.style.transform = `translateX(${(-progress * distance).toFixed(1)}px)`;
+      // RTL: content flows right-to-left, so the track shifts the other way.
+      const direction = document.documentElement.dir === "rtl" ? 1 : -1;
+      track.style.transform = `translateX(${(direction * progress * distance).toFixed(1)}px)`;
     };
 
     const onScroll = () => {
@@ -82,13 +96,13 @@ export default function ApprovalPath() {
           ref={trackRef}
           className="approval-path__track flex snap-x snap-mandatory gap-6 overflow-x-auto pb-4"
         >
-          {PHASES.map((phase, index) => (
+          {phases.map((phase, index) => (
             <article
               key={phase.title}
               className="flex w-[84vw] flex-none snap-center flex-col gap-2 border border-rule-hairline bg-surface-base p-6 md:w-[32rem]"
             >
               <TechnicalLabel className="text-accent-primary">
-                {String(index + 1).padStart(2, "0")} / PHASE
+                {String(index + 1).padStart(2, "0")} / {phaseLabel}
               </TechnicalLabel>
               <h3 className="font-heading text-xl font-bold text-ink-heading">{phase.title}</h3>
               <p className="text-sm text-ink-body">{phase.text}</p>

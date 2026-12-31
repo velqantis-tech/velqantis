@@ -6,8 +6,21 @@ import TechnicalLabel from "@/components/editorial/TechnicalLabel";
 import DossierSwitcher from "@/components/signatures/DossierSwitcher";
 import RedlineLoupe from "@/components/signatures/RedlineLoupe";
 import ApprovalPath from "@/components/signatures/ApprovalPath";
+import type { Metadata } from "next";
 import { siteConfig } from "@/lib/site-config";
 import { SITE_LAST_UPDATED } from "@/lib/constants";
+
+/** Self-referencing canonical + hreflang (rule 03 §3). */
+export const metadata: Metadata = {
+  alternates: {
+    canonical: "/",
+    languages: {
+      "en-AE": "/",
+      "ar-AE": "/ar",
+      "x-default": "/",
+    },
+  },
+};
 
 const SHEETS = [
   { id: "sheet-01", number: "01", label: "Hero" },

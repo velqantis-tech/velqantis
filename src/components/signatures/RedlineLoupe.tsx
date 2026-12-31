@@ -82,7 +82,19 @@ function PhotoPlate() {
   );
 }
 
-export default function RedlineLoupe() {
+export interface LoupeLabels {
+  drawingLabel: string;
+  photoLabel: string;
+  ariaLabel: string;
+}
+
+const DEFAULT_LABELS: LoupeLabels = {
+  drawingLabel: "Technical drawing",
+  photoLabel: "Site photo",
+  ariaLabel: "Comparison stage — drag to reveal the technical drawing beneath the site photo",
+};
+
+export default function RedlineLoupe({ labels = DEFAULT_LABELS }: { labels?: LoupeLabels }) {
   const [pos, setPos] = useState(55);
   const stageRef = useRef<HTMLDivElement>(null);
   const dragging = useRef(false);
@@ -99,7 +111,7 @@ export default function RedlineLoupe() {
       ref={stageRef}
       role="slider"
       tabIndex={0}
-      aria-label="Comparison stage — drag to reveal the technical drawing beneath the site photo"
+      aria-label={labels.ariaLabel}
       aria-valuemin={0}
       aria-valuemax={100}
       aria-valuenow={Math.round(pos)}
@@ -148,10 +160,10 @@ export default function RedlineLoupe() {
 
       {/* Corner labels */}
       <TechnicalLabel className="absolute start-3 top-3 bg-surface-base/90 px-2 py-1 text-accent-primary">
-        Technical drawing
+        {labels.drawingLabel}
       </TechnicalLabel>
       <TechnicalLabel className="absolute end-3 top-3 bg-surface-base/90 px-2 py-1 text-ink-body">
-        Site photo
+        {labels.photoLabel}
       </TechnicalLabel>
     </div>
   );

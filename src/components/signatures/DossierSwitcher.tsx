@@ -1,19 +1,44 @@
 "use client";
 
 import { useState } from "react";
-import { AUTHORITIES } from "@/data/authorities";
+import { AUTHORITIES, type AuthorityDossier } from "@/data/authorities";
 import TechnicalLabel from "@/components/editorial/TechnicalLabel";
+
+export interface DossierLabels {
+  tablistLabel: string;
+  specSheet: string;
+  drawings: string;
+  nocs: string;
+  submission: string;
+  inspections: string;
+  disclaimer: string;
+}
+
+const DEFAULT_LABELS: DossierLabels = {
+  tablistLabel: "Approval authorities",
+  specSheet: "Spec sheet",
+  drawings: "Drawings",
+  nocs: "NOC dependencies",
+  submission: "Submission",
+  inspections: "Inspections",
+  disclaimer: "Disclaimer: requirements are confirmed per project at application review.",
+};
 
 /**
  * Sticky Authority Dossier Switcher (editorial plan §3.2).
- * Left column: jurisdiction chapters (DM · DCD · DDA · Trakhees · Emaar ·
- * Nakheel). Right panel: pinned spec sheet that cross-fades per chapter.
- * Mobile: the chapter list becomes a horizontal scroll rail and the spec
- * sheet renders beneath it. Motion: hairline wipe + detent easing only.
+ * Left column: jurisdiction chapters. Right panel: pinned spec sheet that
+ * cross-fades per chapter. Locale-aware via props (AR pages pass Arabic
+ * data + labels). Mobile: chapter rail scrolls horizontally.
  */
-export default function DossierSwitcher() {
+export default function DossierSwitcher({
+  authorities = AUTHORITIES,
+  labels = DEFAULT_LABELS,
+}: {
+  authorities?: AuthorityDossier[];
+  labels?: DossierLabels;
+}) {
   const [active, setActive] = useState(0);
-  const current = AUTHORITIES[active];
+  const current = authorities[active];
 
   if (!current) return null;
 
@@ -23,10 +48,10 @@ export default function DossierSwitcher() {
       <div className="lg:col-span-5">
         <div
           role="tablist"
-          aria-label="Approval authorities"
+          aria-label={labels.tablistLabel}
           className="flex snap-x gap-3 overflow-x-auto pb-2 lg:flex-col lg:overflow-visible lg:pb-0"
         >
-          {AUTHORITIES.map((authority, index) => {
+          {authorities.map((authority, index) => {
             const isActive = index === active;
             return (
               <button
@@ -67,13 +92,13 @@ export default function DossierSwitcher() {
             <h3 className="font-heading text-xl font-bold text-ink-heading">
               <span className="text-accent-primary">{current.acronym}</span> — {current.name}
             </h3>
-            <TechnicalLabel>Spec sheet</TechnicalLabel>
+            <TechnicalLabel>{labels.specSheet}</TechnicalLabel>
           </div>
 
           <dl className="mt-4 space-y-4 text-sm">
             <div>
               <dt>
-                <TechnicalLabel className="text-accent-primary">Drawings</TechnicalLabel>
+                <TechnicalLabel className="text-accent-primary">{labels.drawings}</TechnicalLabel>
               </dt>
               {current.drawings.map((item) => (
                 <dd key={item} className="mt-1 text-ink-body">
@@ -83,7 +108,7 @@ export default function DossierSwitcher() {
             </div>
             <div>
               <dt>
-                <TechnicalLabel className="text-accent-primary">NOC dependencies</TechnicalLabel>
+                <TechnicalLabel className="text-accent-primary">{labels.nocs}</TechnicalLabel>
               </dt>
               {current.nocs.map((item) => (
                 <dd key={item} className="mt-1 text-ink-body">
@@ -93,20 +118,20 @@ export default function DossierSwitcher() {
             </div>
             <div>
               <dt>
-                <TechnicalLabel className="text-accent-primary">Submission</TechnicalLabel>
+                <TechnicalLabel className="text-accent-primary">{labels.submission}</TechnicalLabel>
               </dt>
               <dd className="mt-1 text-ink-body">{current.submission}</dd>
             </div>
             <div>
               <dt>
-                <TechnicalLabel className="text-accent-primary">Inspections</TechnicalLabel>
+                <TechnicalLabel className="text-accent-primary">{labels.inspections}</TechnicalLabel>
               </dt>
               <dd className="mt-1 text-ink-body">{current.inspections}</dd>
             </div>
           </dl>
 
           <p className="mt-4 border-t border-rule-hairline pt-3 text-xs italic text-ink-body">
-            Disclaimer: requirements are confirmed per project at application review.
+            {labels.disclaimer}
           </p>
         </div>
       </div>

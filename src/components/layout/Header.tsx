@@ -1,37 +1,33 @@
 import Link from "next/link";
 import { siteConfig } from "@/lib/site-config";
-
-/** Primary navigation — the five hubs. Real server-rendered links (rule 00 §3.6). */
-const NAV = [
-  { href: "/fitout-approvals", label: "Approvals" },
-  { href: "/fitout-works", label: "Works" },
-  { href: "/guides", label: "Guides" },
-  { href: "/projects", label: "Projects" },
-  { href: "/areas", label: "Areas" },
-];
+import { UI, type Locale } from "@/lib/constants";
+import LanguageSwitch from "@/components/layout/LanguageSwitch";
 
 /**
- * Site header — sticky, hairline-ruled, golden & black.
- * The full mega menu, mobile drawer, and language switch arrive in the
- * layout phase; this is the Phase 1 editorial skeleton.
+ * Site header — sticky, hairline-ruled, golden & black. Locale-aware:
+ * labels and links come from the UI dictionary; AR links point to /ar/.
+ * The full mega menu and mobile drawer arrive in the layout phase.
  */
-export default function Header() {
+export default function Header({ locale }: { locale: Locale }) {
+  const t = UI[locale];
+  const brandName = locale === "ar" ? siteConfig.brandNameAr : siteConfig.brandName;
+
   return (
     <header className="sticky top-0 z-30 border-b border-rule-hairline bg-surface-base">
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-4 md:px-8">
         <Link
-          href="/"
+          href={locale === "ar" ? "/ar" : "/"}
           className="flex items-center gap-3 font-heading text-lg font-bold text-ink-primary"
-          aria-label={`${siteConfig.brandName} — home`}
+          aria-label={`${brandName} — ${t.homeAria}`}
         >
           <span aria-hidden="true" className="inline-block h-3 w-3 bg-accent-primary" />
-          {siteConfig.brandName}
+          {brandName}
         </Link>
 
         <div className="flex items-center gap-6">
           <nav aria-label="Primary" className="hidden md:block">
             <ul className="flex items-center gap-6">
-              {NAV.map((item) => (
+              {t.nav.map((item) => (
                 <li key={item.href}>
                   <Link
                     href={item.href}
@@ -44,11 +40,13 @@ export default function Header() {
             </ul>
           </nav>
 
+          <LanguageSwitch locale={locale} />
+
           <Link
-            href="/get-a-quote"
+            href={t.quoteHref}
             className="bg-accent-cta px-4 py-2 text-sm font-medium text-ink-primary transition-colors duration-150 hover:bg-accent-cta-hover"
           >
-            Get a Quote
+            {t.quoteLabel}
           </Link>
         </div>
       </div>
