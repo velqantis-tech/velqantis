@@ -1,0 +1,83 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------
+   FONTS — wired to next/font CSS variables set in src/app/layout.tsx
+   ------------------------------------------------------------------ */
+@theme inline {
+  --font-sans: var(--font-roboto), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-montserrat), var(--font-sans);
+  --font-arabic: var(--font-noto-sans-arabic), var(--font-sans);
+  --font-mono: var(--font-roboto-mono), ui-monospace, monospace;
+}
+
+/* ------------------------------------------------------------------
+   SAMPLE THEME — role tokens (swappable)
+
+   This is a SAMPLE palette bound to the role tokens below. When the real
+   brand colours are confirmed, change ONLY the hex values in this block —
+   no component ever uses raw hex, so nothing else needs to change.
+
+   Roles mirror 01-FITOUT-DESIGN-TOKEN-SYSTEM.md and the editorial
+   architecture plan (grayscale structure, brand bound at skinning time).
+   ------------------------------------------------------------------ */
+@theme {
+  /* Surfaces */
+  --color-surface-base: #ffffff; /* page background */
+  --color-surface-alt: #f7f6f3; /* alternating sections (warm off-white) */
+  --color-surface-card: #efede8; /* cards, callouts, icon backgrounds */
+  --color-dark-surface: #15181c; /* footer, dark hero sections */
+
+  /* Ink (text) */
+  --color-ink-primary: #111418; /* strong headings, footer base */
+  --color-ink-heading: #1b4d3e; /* section headings (sample: deep emerald) */
+  --color-ink-body: #2b2e33; /* body copy */
+
+  /* Rules & lines */
+  --color-rule-hairline: #e2ded6; /* borders, dividers, gridlines */
+
+  /* Accents */
+  --color-accent-primary: #b98a4a; /* accents, dividers, highlights (sample: brushed brass) */
+  --color-accent-primary-strong: #143a2f; /* deep brand green for hovers / emphasis */
+  --color-accent-cta: #e8a33d; /* primary CTA buttons ONLY (sample: amber) */
+  --color-accent-cta-hover: #c9862a; /* CTA hover state */
+  --color-accent-signal: #2e9e5b; /* approved status, checkmarks */
+
+  /* Links */
+  --color-link: #0e6ba8; /* hyperlinks */
+}
+
+/* ------------------------------------------------------------------
+   BASE STYLES
+   ------------------------------------------------------------------ */
+@layer base {
+  body {
+    background-color: var(--color-surface-base);
+    color: var(--color-ink-body);
+    font-family: var(--font-sans);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-heading);
+    color: var(--color-ink-heading);
+  }
+
+  /* Arabic needs taller line boxes than Latin (rule 01 §2) */
+  [lang="ar"] {
+    line-height: 1.9;
+  }
+}
+
+/* Respect reduced motion for every animation (rule 01 §4) */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
