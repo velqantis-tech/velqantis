@@ -4,8 +4,6 @@
    - Reveals use IntersectionObserver (src/lib/motion.ts) + CSS transitions.
    - Only `transform`, `clip-path`, and `opacity` are ever animated.
    - `prefers-reduced-motion: reduce` shows final states instantly.
-   - Scroll-scrubbed timelines (Phase 2 signatures) are added here with
-     RTL variants (`[dir="rtl"]`) and the Safari/Firefox fallback ladder.
    ------------------------------------------------------------------ */
 
 /* Entry reveal — fade-up with the draft easing. Stagger via --reveal-delay. */
@@ -31,3 +29,76 @@
     transition: none;
   }
 }
+
+/* ------------------------------------------------------------------
+   DOSSIER SPEC SHEET — vertical clip-wipe on chapter change
+   (editorial plan §3.2; --ease-detent, ~240ms)
+   ------------------------------------------------------------------ */
+@keyframes spec-wipe {
+  from {
+    opacity: 0;
+    clip-path: inset(0 0 12% 0);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+.spec-wipe {
+  animation: spec-wipe 240ms var(--ease-detent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spec-wipe {
+    animation: none;
+  }
+}
+
+/* ------------------------------------------------------------------
+   APPROVAL PATH — pinned horizontal scrub on desktop
+   (editorial plan §3.3). The JS in ApprovalPath.tsx adds the
+   --pinned modifier only at ≥1024px with motion allowed.
+   ------------------------------------------------------------------ */
+
+/* Native fallback strip (mobile + reduced motion): snap + free vertical scroll */
+.approval-path__track {
+  touch-action: pan-y pinch-zoom;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Pinned mode: tall wrapper, sticky viewport-height frame, transform scrub */
+.approval-path--pinned {
+  height: 240vh;
+}
+
+.approval-path--pinned .approval-path__sticky {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.approval-path--pinned .approval-path__track {
+  overflow: visible;
+  scroll-snap-type: none;
+  will-change: transform;
+}
+
+/* Vernier ruler — repeating tick track under the phase strip */
+.ruler-ticks {
+  background-image: repeating-linear-gradient(
+    to right,
+    var(--color-ink-body) 0 1px,
+    transparent 1px 16px
+  );
+  background-size: auto 100%;
+  background-repeat: repeat-x;
+  opacity: 0.35;
+}
+
+/* RTL note (Phase 2 RTL pass): pinned scrub translateX sign flips under
+   [dir="rtl"] via logical transform handling in ApprovalPath.tsx. */
